@@ -642,3 +642,52 @@ header .editorial-nav a { display: inline-flex; align-items: center; min-height:
   .news-home .giro-grid { grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); }
   .giro-lead .giro-photo-banner { min-height: 205px; }
 }
+
+/* ===== Destaques · carrossel da home (7 dez 2026, modelo Geledés) ===== */
+.destaques { padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 56px) 0; }
+.destaque { display: none; grid-template-columns: 1.2fr 1fr; min-height: 420px; border-radius: 16px; overflow: hidden; background: #103a29; }
+.destaque.is-active { display: grid; }
+.destaque-foto { margin: 0; min-height: 0; display: grid; }
+.destaque-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.destaque-texto { padding: clamp(24px, 4vw, 48px); color: #faf5ec; display: flex; flex-direction: column; justify-content: center; }
+.destaque-categoria { color: var(--gold); font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; }
+.destaque-texto h2 { margin: 0 0 14px; font: 800 clamp(24px, 3.2vw, 42px)/1.12 var(--sans); letter-spacing: -.03em; }
+.destaque-texto h2 a { color: #faf5ec; text-decoration: none; }
+.destaque-texto h2 a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+.destaque-texto p { margin: 0; line-height: 1.65; color: #e8dcc8; }
+.destaque-link { display: inline-block; margin-top: 20px; color: var(--gold); font-weight: 800; text-decoration: none; }
+.destaque-link:hover { text-decoration: underline; }
+.destaques-controles { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 16px 0 0; }
+.destaques-seta { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.destaques-seta:hover { background: var(--ink); color: var(--paper); }
+.destaques-dots { display: flex; gap: 8px; }
+.destaques-dots button { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; padding: 0; cursor: pointer; }
+.destaques-dots button[aria-current="true"] { background: var(--red); border-color: var(--red); }
+@media (max-width: 760px) {
+  .destaque { grid-template-columns: 1fr; min-height: 0; }
+  .destaque-foto img { height: 240px; }
+}
+
+/* ===== Grade de notícias estilo Geledés: foto em cima, título embaixo ===== */
+.giro-card > .news-photo, .giro-card > .giro-photo { margin: 0; }
+.giro-card .news-photo figcaption { display: none; }
+
+/* ===== Lista estilo Geledés: foto à esquerda, texto à direita ===== */
+@media (min-width: 761px) {
+  .editorial-entry.lista { display: grid; grid-template-columns: 160px 1fr; gap: 4px 18px; align-items: start; }
+  .editorial-entry.lista > :first-child { grid-column: 1; grid-row: 1 / span 20; margin: 0 !important; }
+  .editorial-entry.lista > :not(:first-child) { grid-column: 2; }
+  .editorial-entry.lista figure { margin: 0 !important; }
+  .editorial-entry.lista figure img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+  .editorial-entry.lista figcaption { display: none; }
+  .editorial-entry.lista h3 { margin-top: 2px; }
+}
+
+/* ===== Mais cor: etiquetas coloridas, links vermelhos, faixas nas seções ===== */
+.giro-category { display: inline-block; background: #103a29; color: #faf5ec; padding: 4px 12px; border-radius: 999px; }
+.giro-card:nth-child(3n+2) .giro-category { background: var(--red); }
+.giro-card:nth-child(3n) .giro-category { background: var(--gold); color: var(--ink); }
+.giro-copy > a { color: var(--red); }
+.news-home .giro-head h1 { border-bottom: 4px solid var(--gold); padding-bottom: 14px; }
+.editorial-column { border-top: 4px solid var(--red); }
+.editorial-column-head h2 { border-bottom: 4px solid var(--gold); padding-bottom: 10px; }

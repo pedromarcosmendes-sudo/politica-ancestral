@@ -422,3 +422,27 @@ form.addEventListener("submit",e=>{
     .finally(()=>{btn.disabled=false});
 });
 })();
+
+/* ---------- Destaques · carrossel da home (sem dependências) ---------- */
+(()=>{
+"use strict";
+try{
+const root=document.querySelector(".destaques");if(!root)return;
+const slides=[...root.querySelectorAll("[data-slide]")];
+const dots=[...root.querySelectorAll("[data-dot]")];
+const prev=root.querySelector("[data-prev]"),next=root.querySelector("[data-next]");
+if(slides.length<2)return;
+let i=0,timer=0;
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle("is-active",k===i));dots.forEach((d,k)=>{if(k===i)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current")})}
+function stop(){clearInterval(timer);timer=0}
+function start(){if(reduce||timer)return;timer=setInterval(()=>show(i+1),6000)}
+function go(n){stop();show(n);start()}
+if(prev)prev.addEventListener("click",()=>go(i-1));
+if(next)next.addEventListener("click",()=>go(i+1));
+dots.forEach((d,k)=>d.addEventListener("click",()=>go(k)));
+root.addEventListener("mouseenter",stop);root.addEventListener("mouseleave",start);
+root.addEventListener("focusin",stop);root.addEventListener("focusout",start);
+start();
+}catch(err){console.error(err)}
+})();

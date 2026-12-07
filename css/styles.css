@@ -704,13 +704,10 @@ header .editorial-nav a { display: inline-flex; align-items: center; min-height:
 
 /* ===== Paginação dos giros + fotos da lista padronizadas (7 dez 2026) ===== */
 .giro-card[hidden] { display: none; }
-.giro-paginacao[hidden] { display: none; }
-.giro-paginacao { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px 0 4px; }
-.giro-paginacao button { min-width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer; padding: 0 8px; }
-.giro-paginacao button:hover { background: var(--ink); color: var(--paper); }
-.giro-paginacao button[aria-current="page"] { background: var(--red); border-color: var(--red); color: #fff; }
-.giro-paginacao button:disabled { opacity: .35; cursor: default; }
-.giro-paginacao button:disabled:hover { background: transparent; color: var(--ink); }
+.paginacao-site { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 1.5rem 1rem 2.5rem; }
+.paginacao-site a, .paginacao-site span.pg-atual { min-width: 44px; height: 44px; border-radius: 8px; border: 2px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; text-decoration: none; color: var(--ink); background: transparent; padding: 0 10px; }
+.paginacao-site a:hover { background: var(--ink); color: var(--paper); }
+.paginacao-site span.pg-atual { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .giro-paginas { display: flex; gap: 8px; }
 /* Miniaturas da lista com um só tamanho (160x120), não importa o tamanho do texto */
 @media (min-width: 761px) {

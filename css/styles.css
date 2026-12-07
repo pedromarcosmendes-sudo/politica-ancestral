@@ -718,3 +718,10 @@ header .editorial-nav a { display: inline-flex; align-items: center; min-height:
   .editorial-entry.lista figure { height: 100%; }
   .editorial-entry.lista figure img { aspect-ratio: auto; }
 }
+
+/* ===== Ajuste 2 (7 dez 2026): banner sem sticky + miniaturas uniformes de verdade ===== */
+/* A altura inline (height:auto) das fotos vencia o CSS; !important garante 160x120. */
+@media (min-width: 761px) {
+  .editorial-entry.lista figure { overflow: hidden; }
+  .editorial-entry.lista figure img { height: 100% !important; width: 100% !important; object-fit: cover; }
+}

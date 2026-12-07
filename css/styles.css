@@ -691,3 +691,13 @@ header .editorial-nav a { display: inline-flex; align-items: center; min-height:
 .news-home .giro-head h1 { border-bottom: 4px solid var(--gold); padding-bottom: 14px; }
 .editorial-column { border-top: 4px solid var(--red); }
 .editorial-column-head h2 { border-bottom: 4px solid var(--gold); padding-bottom: 10px; }
+
+/* ===== Correções 7 dez 2026 (revisão visual) ===== */
+/* Etiquetas: a regra antiga .giro-copy .giro-category (vermelho) vencia o chip;
+   agora o chip carrega a própria cor do texto, com especificidade maior. */
+.giro-copy .giro-category { background: #103a29; color: #faf5ec; display: inline-block; padding: 4px 12px; border-radius: 999px; }
+.giro-grid .giro-card:nth-child(3n+2) .giro-category { background: var(--red); color: #faf5ec; }
+.giro-grid .giro-card:nth-child(3n) .giro-category { background: var(--gold); color: var(--ink); }
+/* Fotos do grid com a mesma altura (4:5, igual aos cards do Instagram) */
+.giro-card > .news-photo img { aspect-ratio: 4 / 5; object-fit: cover; }
+.giro-lead > .giro-photo img { aspect-ratio: auto; max-height: 480px; object-fit: cover; object-position: center 30%; }

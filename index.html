@@ -28,7 +28,7 @@
 <meta name="theme-color" content="#faf5ec">
 <meta name="description" content="Notícias de Salvador e da Bahia com um olhar negro. Acompanhe os giros, a agenda cultural e a cobertura sobre povos de terreiro do Política Ancestral.">
 <title>Política Ancestral | Memória viva, futuro em movimento</title>
-<link rel="stylesheet" href="css/styles.css?v=20261207-correcao">
+<link rel="stylesheet" href="css/styles.css?v=20261207-paginacao">
 <script>document.documentElement.classList.add("motion")</script>
 </head>
 <body class="news-home">
@@ -103,14 +103,15 @@
     <article class="giro-card"><figure class="news-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/5/54/Erika_Hilton%2C_April_2024.jpg" alt="Erika Hilton falando em microfone na Câmara dos Deputados" loading="lazy" decoding="async" style="width:100%;height:auto;display:block"><figcaption>Erika Hilton. Câmara dos Deputados</figcaption></figure><div class="giro-copy"><p class="giro-category">Política · Brasil</p><h3><a href="/noticias/negros-minoria-cargos-eletivos-ibge.html">Negros seguem minoria em todos os cargos eletivos</a></h3><p>Só 33,5% dos prefeitos eleitos entre 2022 e 2024 eram negros — e só 4,4% eram mulheres negras, aponta o IBGE.</p><a href="/noticias/negros-minoria-cargos-eletivos-ibge.html">Leia a matéria completa <span aria-hidden="true">→</span></a></div></article>
     <article class="giro-card"><figure class="news-photo"><img src="https://images.sympla.com.br/68e9912bab8fe.jpeg" alt="Everton Machado em cena como Lucas Dantas no espetáculo" loading="lazy" decoding="async" style="width:100%;height:auto;display:block"><figcaption>Everton Machado em cena. Foto: Diney Araújo</figcaption></figure><div class="giro-copy"><p class="giro-category">Cultura · Salvador</p><h3><a href="/noticias/lucas-dantas-heroi-buzios-casa-preta.html">Lucas Dantas, herói negro da Revolta dos Búzios, no palco hoje</a></h3><p>A Casa Preta apresenta hoje, às 20h, o espetáculo sobre o soldado e alfaiate líder da Conjuração Baiana.</p><a href="/noticias/lucas-dantas-heroi-buzios-casa-preta.html">Leia a matéria completa <span aria-hidden="true">→</span></a></div></article>
   </div>
+<nav class="giro-paginacao" aria-label="Paginação das notícias" hidden>
+    <button type="button" data-giro-prev aria-label="Página anterior">‹</button>
+    <span class="giro-paginas" data-giro-pages></span>
+    <button type="button" data-giro-next aria-label="Próxima página">›</button>
+  </nav>
   <div class="giro-editorial"><p><strong>O mundo girou, a gente reparou. E você, o que achou?</strong></p></div>
 </section>
 </div>
-<section class="apoio-banner" aria-labelledby="apoio-titulo" style="background:#103a29;color:#faf5ec;border-radius:.75rem;padding:1.5rem;margin:0 0 2rem">
-  <h2 id="apoio-titulo" style="margin-top:0;color:#faf5ec">Apoie o Política Ancestral</h2>
-  <p>Jornalismo negro independente, feito em Salvador. Sua contribuição mantém os giros, as séries e a cobertura no ar.</p>
-  <p><a href="/apoie.html" style="color:#c9a227;font-weight:bold">Apoiar com qualquer valor <span aria-hidden="true">→</span></a></p>
-</section>
+
 <div class="editorial-columns">
   <section class="editorial-column" id="agenda-ancestral" aria-labelledby="agenda-ancestral-titulo">
     <div class="editorial-column-head">
@@ -292,9 +293,14 @@
 </form>
 </div>
 </section>
+<section class="apoio-banner" aria-labelledby="apoio-titulo" style="background:#103a29;color:#faf5ec;border-radius:.75rem;padding:1.5rem;margin:2rem 0">
+  <h2 id="apoio-titulo" style="margin-top:0;color:#faf5ec">Apoie o Política Ancestral</h2>
+  <p>Jornalismo negro independente, feito em Salvador. Sua contribuição mantém os giros, as séries e a cobertura no ar.</p>
+  <p><a href="/apoie.html" style="color:#c9a227;font-weight:bold">Apoiar com qualquer valor <span aria-hidden="true">→</span></a></p>
+</section>
 </main>
 <footer><div><a href="#ideia">A ideia</a> · <a href="#frentes">Frentes</a> · <a href="#conversa">Participe</a></div><div><strong>Política Ancestral</strong><br>Uma iniciativa de Bàbálòrìṣà Pedro Mendes, cientista político e educador popular.</div><div class="footer-motto">Memória viva, futuro em movimento.</div></footer>
-<script src="js/main.js?v=20261207-destaques" defer></script>
+<script src="js/main.js?v=20261207-paginacao" defer></script>
 </body>
 </html>
 

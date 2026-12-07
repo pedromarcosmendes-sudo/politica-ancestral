@@ -446,3 +446,37 @@ root.addEventListener("focusin",stop);root.addEventListener("focusout",start);
 start();
 }catch(err){console.error(err)}
 })();
+
+/* ---------- Giros · paginação da grade (6 por página) ---------- */
+(()=>{
+"use strict";
+try{
+const grid=document.querySelector(".giro-grid");if(!grid)return;
+const cards=[...grid.querySelectorAll(".giro-card")];
+const nav=document.querySelector(".giro-paginacao");if(!nav)return;
+const pagesWrap=nav.querySelector("[data-giro-pages]");
+const prev=nav.querySelector("[data-giro-prev]"),next=nav.querySelector("[data-giro-next]");
+const PER_PAGE=6,total=Math.ceil(cards.length/PER_PAGE);
+if(total<2){nav.remove();return}
+nav.hidden=false;
+let page=0;
+function render(){
+  cards.forEach((c,k)=>{c.hidden=Math.floor(k/PER_PAGE)!==page});
+  pagesWrap.querySelectorAll("button").forEach((b,k)=>{
+    if(k===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  prev.disabled=page===0;next.disabled=page===total-1;
+}
+function jump(n){page=n;render();grid.scrollIntoView({behavior:"smooth",block:"start"})}
+for(let k=0;k<total;k++){
+  const b=document.createElement("button");
+  b.type="button";b.textContent=String(k+1);
+  b.setAttribute("aria-label","Ir para a página "+(k+1)+" dos giros");
+  b.addEventListener("click",()=>jump(k));
+  pagesWrap.appendChild(b);
+}
+prev.addEventListener("click",()=>{if(page>0)jump(page-1)});
+next.addEventListener("click",()=>{if(page<total-1)jump(page+1)});
+render();
+}catch(err){console.error(err)}
+})();

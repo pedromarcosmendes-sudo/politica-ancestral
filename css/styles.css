@@ -730,3 +730,7 @@ header .editorial-nav a { display: inline-flex; align-items: center; min-height:
 .contato-home .participe-form { margin-top: 1.5rem; }
 .sobre-voltar { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem 3rem; text-align: center; }
 .sobre-voltar a { color: var(--red); font-weight: 700; }
+
+.coluna-pagina { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+.coluna-voltar { text-align: center; padding: 0 1.5rem 3rem; }
+.coluna-voltar a { color: var(--red); font-weight: 700; }

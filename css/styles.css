@@ -722,3 +722,11 @@ header .editorial-nav a { display: inline-flex; align-items: center; min-height:
   .editorial-entry.lista figure { overflow: hidden; }
   .editorial-entry.lista figure img { height: 100% !important; width: 100% !important; object-fit: cover; }
 }
+
+.contato-home { max-width: 1200px; margin: 3rem auto; padding: 2rem; background: #103a29; color: #faf5ec; border-radius: .75rem; }
+.contato-home h2 { color: #faf5ec; font: 400 clamp(30px,4vw,44px)/1.05 var(--serif); letter-spacing: -.03em; margin: 0 0 12px; }
+.contato-home p { color: #e0d6c9; line-height: 1.7; font-size: 15px; margin: 0 0 12px; max-width: 640px; }
+.contato-home p a { color: var(--gold); font-weight: 700; }
+.contato-home .participe-form { margin-top: 1.5rem; }
+.sobre-voltar { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem 3rem; text-align: center; }
+.sobre-voltar a { color: var(--red); font-weight: 700; }

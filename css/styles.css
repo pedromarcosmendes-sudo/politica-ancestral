@@ -593,7 +593,9 @@ header nav .nav-giro { display: inline-flex; align-items: center; min-height: 44
   color: white;
 }
 .giro-card .giro-visual strong { font-size: clamp(25px, 3vw, 42px); }
-.story-main .news-photo { width: min(1080px, 92vw); margin: 24px 0; margin-left: 50%; transform: translateX(-50%); }
+.story-main .news-photo { margin: 24px 0; }
+.giro-photo img { display: block; width: 100%; height: auto; }
+.story-main .news-photo--small { width: min(480px, 100%); margin: 24px auto; }
 .story-main .news-photo img { border-radius: 12px 12px 0 0; }
 
 .giro-copy .news-photo {

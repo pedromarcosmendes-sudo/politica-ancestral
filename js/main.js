@@ -30,7 +30,7 @@ const panel=document.querySelector("#panel");
 const parts=["#panel-title","#panel-copy","#panel-prompt"].map(s=>document.querySelector(s));
 let tabAnims=[];
 
-function fill(d){parts[0].textContent=d.title;parts[1].textContent=d.copy;parts[2].textContent=d.prompt}
+function fill(d){if(!parts[0]||!parts[1]||!parts[2])return;parts[0].textContent=d.title;parts[1].textContent=d.copy;parts[2].textContent=d.prompt}
 function cancelTabAnims(){tabAnims.forEach(a=>a.cancel());tabAnims=[]}
 function animatePanel(){
   cancelTabAnims();
@@ -50,7 +50,10 @@ function selectTab(tab){
 }
 /* Reserva a altura do conteúdo mais longo para a troca de abas não empurrar a página */
 function reservePanelHeight(){
-  const current=content[tabs.find(t=>t.getAttribute("aria-selected")==="true").dataset.tab];
+  if(!tabs.length||!panel)return;
+  const selected=tabs.find(t=>t.getAttribute("aria-selected")==="true");
+  if(!selected)return;
+  const current=content[selected.dataset.tab];
   panel.style.minHeight="";
   let max=0;
   Object.values(content).forEach(d=>{fill(d);max=Math.max(max,Math.ceil(panel.getBoundingClientRect().height))});
@@ -74,7 +77,7 @@ window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setT
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reservePanelHeight);
 /* Texto ampliado sem mudar a largura da janela (zoom só de texto, fonte maior):
    se o conteúdo passar da altura reservada ou a largura do painel mudar, recalcula. */
-if("ResizeObserver" in window){
+if("ResizeObserver" in window&&panel){
   let lastW=panel.clientWidth;
   new ResizeObserver(()=>{
     const w=panel.clientWidth,reserved=parseFloat(panel.style.minHeight)||0;
